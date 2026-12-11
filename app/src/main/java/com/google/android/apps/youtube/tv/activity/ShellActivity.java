@@ -10,7 +10,7 @@ import android.widget.Toast;
 import com.google.android.youtube.tv.R;
 
 public final class ShellActivity extends Activity {
-    private static final String COBALT_PACKAGE = "io.gh.reisxd.tizentube.cobalt";
+    private static final String COBALT_PACKAGE = "app.birdytv.android.youtube.tv";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

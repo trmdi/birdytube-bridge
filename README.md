@@ -1,8 +1,8 @@
-# TizenTube Bridge for Android TV
+# BirdyTube Bridge for Android TV
 
-TizenTube Bridge is a small Android TV compatibility app that takes the place of
+BirdyTube Bridge is a small Android TV compatibility app that takes the place of
 the official YouTube TV package and forwards YouTube launch requests to
-[TizenTube Cobalt](https://github.com/reisxd/TizenTubeCobalt).
+[YouTube Birdy](https://github.com/BIRDY141/Birdy-Patches).
 
 It is intended for Android TV and Google TV devices such as Chromecast with
 Google TV. The bridge contains no video player, YouTube client, account login,
@@ -11,7 +11,7 @@ tracking, analytics, advertising, or network client.
 ## Features
 
 - Uses YouTube TV's package ID, `com.google.android.youtube.tv`.
-- Opens TizenTube Cobalt when the YouTube app tile or a dedicated YouTube remote
+- Opens YouTube Birdy when the YouTube app tile or a dedicated YouTube remote
   button is selected.
 - Forwards YouTube website links and supported YouTube URI schemes.
 - Forwards video requests originating from Google TV home-screen cards when the
@@ -24,16 +24,16 @@ tracking, analytics, advertising, or network client.
   for the incoming deep link.
 - Shows an English error message if Cobalt is missing or cannot be opened.
 - Keeps regular user-facing bridge labels transparent by referring to YouTube.
-  Error messages name TizenTube Cobalt so missing dependencies can be diagnosed
+  Error messages name YouTube Birdy so missing dependencies can be diagnosed
   and installed.
-- Supports Android 5.0 (API 21) and later. Current TizenTube Cobalt releases may
+- Supports Android 5.0 (API 21) and later. Current YouTube Birdy releases may
   require a newer Android version.
 
 ## What it cannot do
 
 - It cannot coexist with the official YouTube TV app because both use the same
   package ID.
-- It does not modify, patch, bundle, or install TizenTube Cobalt.
+- It does not modify, patch, bundle, or install YouTube Birdy.
 - It cannot make Cobalt support a deep link that Cobalt itself does not
   understand. In that case it can only open Cobalt's home screen.
 - It does not provide a local search-result database and does not fetch videos,
@@ -58,7 +58,7 @@ This comparison is based on static inspection of the official
 `ATV_SYTV_Bridge.apk` version 3.4 (version code 44), downloaded from SmartTube's
 official GitHub release URL.
 
-| Capability | TizenTube Bridge | SmartTube ATV Bridge 3.4 |
+| Capability | BirdyTube Bridge | SmartTube ATV Bridge 3.4 |
 | --- | --- | --- |
 | Uses `com.google.android.youtube.tv` | Yes | Yes |
 | Launcher and Leanback launcher entry | Yes | Yes |
@@ -74,7 +74,7 @@ official GitHub release URL.
 | Forwards existing home-card intents | Yes | Yes, when addressed to YouTube |
 | Copies incoming intent data and extras | Yes | Yes |
 | Fallback to target app's launcher activity | Yes | No; it tries fixed SmartTube activities |
-| Target applications | TizenTube Cobalt | SmartTube stable, beta, F-Droid, and two legacy packages |
+| Target applications | YouTube Birdy | SmartTube stable, beta, F-Droid, and two legacy packages |
 | Missing-target feedback | Toast | Full-screen error view |
 | Target-specific bridge extras | No | Yes: `hide_tips` and `bridge_package_name` |
 | Minimum Android version | Android 5.0 / API 21 | Android 4.2 / API 17 |
@@ -86,7 +86,7 @@ official GitHub release URL.
 2. A launcher, remote button, voice action, recommendation card, or another app
    sends an intent to the YouTube package.
 3. `ShellActivity` receives the intent and creates an equivalent intent limited
-   to `io.gh.reisxd.tizentube.cobalt`.
+   to `app.birdytv.android.youtube.tv`.
 4. The original URI, extras, clip data, MIME type, and relevant flags are copied.
 5. If Cobalt accepts that intent, Android opens the requested page or video.
 6. If no Cobalt component accepts it, the bridge opens Cobalt's Leanback/main
@@ -101,15 +101,15 @@ This behavior depends on Google's launcher and backend and is not guaranteed.
 ## Requirements
 
 - An Android TV or Google TV device.
-- TizenTube Cobalt installed with package ID
-  `io.gh.reisxd.tizentube.cobalt`.
+- YouTube Birdy installed with package ID
+  `app.birdytv.android.youtube.tv`.
 - Permission to uninstall or disable the official YouTube TV package and install
   APKs from outside Google Play.
 - ADB, Downloader, or another trusted sideloading method.
 
 ## Installation
 
-Install TizenTube Cobalt first and verify that it opens normally.
+Install YouTube Birdy first and verify that it opens normally.
 
 The official YouTube TV app and this bridge cannot be installed together. On
 devices where YouTube is uninstallable, uninstall it. If YouTube cannot be uninstalled then this app is not compatible with your device.
@@ -124,10 +124,10 @@ devices where YouTube is uninstallable, uninstall it. If YouTube cannot be unins
 3. Open Downloader and enter this numeric code:
 
    ```text
-   8792210
+   [not uploaded yet]
    ```
 
-4. Select **Go**, wait for `tizentube-bridge.apk` to download, and select
+4. Select **Go**, wait for `birdytube-bridge.apk` to download, and select
    **Install**.
 5. After installation, you may delete the downloaded APK from Downloader.
 
@@ -143,7 +143,7 @@ root access or firmware changes.
 ## Privacy and security
 
 The bridge does not request internet access and does not make network requests.
-It only receives Android intents and starts TizenTube Cobalt. Incoming intent
+It only receives Android intents and starts YouTube Birdy. Incoming intent
 data and search extras are passed to Cobalt; handling them is then Cobalt's
 responsibility.
 
@@ -151,7 +151,7 @@ Only install APKs from releases you trust.
 
 ## License
 
-Copyright (C) 2026 TizenTube Bridge contributors.
+Copyright (C) 2026 BirdyTube Bridge contributors.
 
 This project is licensed under the GNU General Public License version 3.0 only
 (`GPL-3.0-only`). See [LICENSE](LICENSE) for the complete license text.
